@@ -1,0 +1,411 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6fc;
+  color: #333;
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1rem;
+  position: fixed;
+  left: 0;
+  top: 0;
+  animation: slideIn 0.6s ease;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #5a2dfd;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #444;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  position: relative;
+  transition: background 0.3s ease, color 0.3s ease;
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+.nav-link:nth-child(1) { animation-delay: 0.2s; }
+.nav-link:nth-child(2) { animation-delay: 0.4s; }
+.nav-link:nth-child(3) { animation-delay: 0.6s; }
+.nav-link:nth-child(4) { animation-delay: 0.8s; }
+.nav-link:nth-child(5) { animation-delay: 1s; }
+
+.nav-link:hover {
+  background: #ece8fe;
+  color: #5a2dfd;
+}
+
+.nav-link.active {
+  background: #5a2dfd;
+  color: #fff;
+   border-radius: 5px;
+}
+
+/* Content */
+.content {
+  margin-left: 240px;
+  padding: 3rem 2rem;
+  flex-grow: 1;
+  width: calc(100% - 240px);
+}
+
+/* Sections */
+.section {
+  padding: 4rem 2rem;
+  min-height: 100vh;
+  border-bottom: 1px solid #e0e0e0;
+  animation: fadeSection 0.4s ease;
+}
+
+.section h1 {
+  color: #5a2dfd;
+  margin-bottom: 1rem;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSection {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 1rem;
+  }
+
+  .content {
+    margin-left: 0;
+    margin-top: 100px;
+    padding: 2rem 1rem;
+    width: 100%;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+/* Home Section */
+.section-home {
+  background: url('https://png.pngtree.com/background/20210712/original/pngtree-hand-drawn-book-education-learning-blue-background-picture-image_1182673.jpg') no-repeat center center;
+  background-size: cover;
+  padding: 3rem 2rem;
+  border-radius: 12px;
+  color: black;
+}
+
+.hero-banner {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 4rem 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.hero-banner h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.hero-banner p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.home-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.highlight-box {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  color: #333;
+    transition: transform 0.3s ease;
+
+}
+
+.highlight-box h2 {
+  color: #5a2dfd;
+  margin-bottom: 0.5rem;
+}
+
+.home-image {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Our Courses Section */
+.section-courses {
+  background: url('images/course.jpg') no-repeat center center;
+  background-size: cover;
+  position: relative;
+  padding: 4rem 2rem;
+  min-height: 100vh;
+}
+
+.section-courses .overlay {
+  background-color: #ea9999;
+  padding: 3rem 2rem;
+  border-radius: 12px;
+  color: #C11C84; /* Match text with pink theme */
+  max-width: 1200px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  animation: fadeSection 0.6s ease;
+}
+
+.section-courses h1 {
+  text-align: center;
+  color: #fff;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-courses p {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 2.5rem;
+  font-size: 1.1rem;
+  color: #1f1f2e  ;
+}
+
+.section-courses .course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.section-courses .course-card {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 1.8rem;
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section-courses .course-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+  color: #fdfbfb; /* white heading */
+}
+
+
+.section-courses .course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.section-courses .course-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+  color: #ffffff;
+}
+
+.section-courses .course-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #000;
+}
+/* Provide Section with Background */
+.section-provide {
+  background: url('images/provide.jpg') no-repeat center center;
+  background-size: cover;
+  padding: 4rem 2rem;
+  position: relative;
+  min-height: 100vh;
+}
+
+.provide-overlay {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4rem 2rem;
+  border-radius: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.section-provide h1 {
+  color: #5a2dfd;
+  font-size: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.provide-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.provide-card {
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.provide-card:hover {
+  transform: translateY(-6px);
+}
+
+.provide-card h2 {
+  color: #5a2dfd;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.provide-card p {
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.section-about {
+  background: url('images/about.jpg') no-repeat center center;
+  background-size: cover;
+  padding: 4rem 2rem;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-overlay {
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 3rem;
+  border-radius: 90px;
+  max-width: 1000px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  animation: fadeSection 0.5s ease;
+  text-align: center;
+}
+
+.about-overlay h1 {
+  color: #5a2dfd;
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+}
+
+.about-overlay p {
+  font-size: 1.1rem;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+ .section-contact {
+  background: url('images/contact.jpg') no-repeat center center;
+  background-size: cover;
+  padding: 200px 20px 100px;
+  position: relative;
+}
+
+.contact-overlay {
+  max-width: 900px;
+  margin: auto;
+  background-color: rgba(255, 255, 255, 0.95); /* slightly see-through */
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.contact-overlay h1 {
+  font-size: 2.5rem;
+  color: #5c1fff;
+  margin-bottom: 30px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  text-align: left;
+}
+
+.contact-card i {
+  font-size: 24px;
+  color: #5c1fff;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.contact-card h2 {
+  font-size: 1.2rem;
+  margin: 0;
+  color: #222;
+}
+
+.contact-card p {
+  margin: 4px 0 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.contact-card a {
+  color: #5c1fff;
+  text-decoration: none;
+}
